@@ -21,3 +21,7 @@ Published on HostGator (PHP is required for the quote form). The files in this r
 ## Source
 
 Imported on 2026-12-05 from Google Drive: AGS / WEB / AGS-WEB2026 / Site (Dreamweaver `_notes` folders left out).
+
+## Publishing
+
+`.cpanel.yml` tells cPanel (account `allgraph`) to copy the site files into `public_html`. To publish a change pushed to `main`: cPanel → Git Version Control → Manage → Pull or Deploy → **Update from Remote**, then **Deploy HEAD Commit**. Files not in this repository (other folders in `public_html`) are left untouched.
