@@ -2,5 +2,5 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home1/allgraph/public_html/
-    - /bin/cp index.html work.html send-quote.php $DEPLOYPATH
-    - /bin/cp -R css js images video $DEPLOYPATH
+    - /bin/cp index.html work.html packaging-division.html send-quote.php $DEPLOYPATH
+    - /bin/cp -R css js images video es $DEPLOYPATH

@@ -25,6 +25,21 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!form) return;
 
   var submitBtn = document.getElementById('submitBtn');
+  var submitLabel = submitBtn.textContent;
+  var isSpanish = (document.documentElement.lang || '').indexOf('es') === 0;
+  var t = isSpanish ? {
+    name: 'Escriba su nombre.',
+    email: 'Escriba su correo.',
+    emailInvalid: 'Escriba un correo válido.',
+    projectType: 'Elija una opción.',
+    sending: 'Enviando…'
+  } : {
+    name: 'Please enter your name.',
+    email: 'Please enter your email.',
+    emailInvalid: 'Please enter a valid email address.',
+    projectType: 'Please select a project type.',
+    sending: 'Sending…'
+  };
   var successEl = document.getElementById('formSuccess');
 
   var fields = {
@@ -67,24 +82,24 @@ document.addEventListener('DOMContentLoaded', function () {
     var valid = true;
 
     if (!fields.name.input.value.trim()) {
-      setError(fields.name, 'Please enter your name.');
+      setError(fields.name, t.name);
       valid = false;
     } else {
       clearError(fields.name);
     }
 
     if (!fields.email.input.value.trim()) {
-      setError(fields.email, 'Please enter your email.');
+      setError(fields.email, t.email);
       valid = false;
     } else if (!isValidEmail(fields.email.input.value.trim())) {
-      setError(fields.email, 'Please enter a valid email address.');
+      setError(fields.email, t.emailInvalid);
       valid = false;
     } else {
       clearError(fields.email);
     }
 
     if (!fields.projectType.input.value) {
-      setError(fields.projectType, 'Please select a project type.');
+      setError(fields.projectType, t.projectType);
       valid = false;
     } else {
       clearError(fields.projectType);
@@ -94,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (submitError) submitError.hidden = true;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
+    submitBtn.textContent = t.sending;
 
     var formFields = document.getElementById('formFields');
 
@@ -102,13 +117,13 @@ document.addEventListener('DOMContentLoaded', function () {
       form.reset();
       if (formFields) formFields.hidden = true;
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Send request';
+      submitBtn.textContent = submitLabel;
       if (successEl) successEl.hidden = false;
     }
 
     function showError() {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Send request';
+      submitBtn.textContent = submitLabel;
       if (submitError) submitError.hidden = false;
     }
 

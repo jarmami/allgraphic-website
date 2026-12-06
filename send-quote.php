@@ -34,6 +34,11 @@ $email       = trim($_POST['email'] ?? '');
 $projectType = clean($_POST['projectType'] ?? '');
 $timeline    = clean($_POST['timeline'] ?? '');
 $details     = clean($_POST['details'] ?? '');
+// Optional fields sent by the packaging-division pages
+$phone       = clean($_POST['phone'] ?? '');
+$website     = clean($_POST['website'] ?? '');
+$skus        = clean($_POST['skus'] ?? '');
+$page        = clean($_POST['page'] ?? 'home');
 
 if ($name === '' || $email === '' || $projectType === '') {
     respond(false, 'Missing required fields.');
@@ -43,7 +48,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(false, 'Invalid email address.');
 }
 
-$subject = 'New quote request — ' . $name . ($business !== '' ? ' (' . $business . ')' : '');
+$subject = ($projectType === 'free-audit' ? 'Free packaging audit request — ' : 'New quote request — ') . $name . ($business !== '' ? ' (' . $business . ')' : '');
 
 $bodyLines = [
     'New quote request from allgraphic.net',
@@ -53,6 +58,10 @@ $bodyLines = [
     'Email: ' . $email,
     'Project type: ' . $projectType,
     'Timeline: ' . ($timeline !== '' ? $timeline : '—'),
+    'Phone: ' . ($phone !== '' ? $phone : '—'),
+    'Website: ' . ($website !== '' ? $website : '—'),
+    'SKUs managed: ' . ($skus !== '' ? $skus : '—'),
+    'Sent from: ' . $page,
     '',
     'What are we making?',
     ($details !== '' ? $details : '—'),

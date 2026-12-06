@@ -1,0 +1,152 @@
+/* Allgraphic — Packaging Division pages (EN + ES). Loads after style.css. */
+
+/* ---------- Language switch in header ---------- */
+.lang-switch {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  border: 1px solid var(--border-input);
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+.lang-switch:hover { color: var(--navy); border-color: var(--navy); }
+
+/* ---------- Hero ---------- */
+.pd-hero { padding: 72px 0 80px; background: var(--surface); }
+.pd-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 56px;
+  align-items: center;
+}
+.pd-hero h1 { font-size: 58px; letter-spacing: -0.02em; line-height: 1.04; margin: 18px 0 20px; }
+.pd-hero .hero-subhead { max-width: 560px; }
+.pd-hero-media { position: relative; }
+.pd-hero-media img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 8px 28px rgba(43,68,83,0.12);
+  display: block;
+}
+
+/* ---------- Clients strip ---------- */
+.pd-clients { background: var(--navy); padding: 26px 0; }
+.pd-clients-inner { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.pd-clients-label { font-size: 14px; color: var(--text-on-navy); }
+.pd-clients-list { display: flex; gap: 14px 32px; flex-wrap: wrap; }
+.pd-clients-list span { font-family: var(--font-heading); font-size: 21px; font-weight: 600; color: #fff; }
+
+/* ---------- Generic section ---------- */
+.pd-section { padding: 88px 0; }
+.pd-section-alt { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.pd-section h2 { font-size: 42px; letter-spacing: -0.02em; margin: 8px 0 14px; }
+.pd-section .lead { max-width: 680px; margin-bottom: 40px; }
+
+/* ---------- Services (5 cards, no images) ---------- */
+.pd-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.pd-service {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--green);
+  border-radius: 4px;
+  padding: 26px 24px 28px;
+}
+.pd-service h3 { font-size: 22px; margin-bottom: 10px; }
+.pd-service p { font-size: 16px; color: var(--text-muted); line-height: 1.6; }
+
+/* ---------- Pricing ---------- */
+.pd-pricing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.pd-price-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.pd-price-table th,
+.pd-price-table td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 16px; vertical-align: top; }
+.pd-price-table th { font-family: var(--font-heading); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); background: var(--surface-alt); }
+.pd-price-table tr:last-child td { border-bottom: 0; }
+.pd-price { font-family: var(--font-heading); font-weight: 700; font-size: 22px; color: var(--navy); white-space: nowrap; }
+.pd-price-note { display: block; font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+.pd-plan-card {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 4px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pd-plan-card .eyebrow { color: var(--green-light); }
+.pd-plan-figure { font-family: var(--font-heading); font-size: 44px; font-weight: 700; line-height: 1; }
+.pd-plan-figure small { font-size: 18px; font-weight: 500; color: var(--text-on-navy); }
+.pd-plan-card p { color: var(--link-on-navy); font-size: 16px; line-height: 1.6; }
+.pd-plan-card .btn { margin-top: auto; align-self: flex-start; }
+
+/* ---------- Food projects ---------- */
+.pd-projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.pd-project {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pd-project img { width: 100%; height: 220px; object-fit: cover; display: block; }
+.pd-project-body { padding: 22px 22px 26px; }
+.pd-project-body h3 { font-size: 22px; margin: 6px 0 8px; }
+.pd-project-body p { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+.pd-project-text { border-top: 3px solid var(--coral); }
+
+/* ---------- QA checklist ---------- */
+.pd-qa-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: center;
+}
+.pd-checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
+.pd-checklist li { display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--text-soft); }
+
+/* ---------- FAQ ---------- */
+.pd-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pd-faq-item { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 22px 24px; }
+.pd-faq-item h3 { font-size: 19px; margin-bottom: 8px; }
+.pd-faq-item p { font-size: 16px; color: var(--text-muted); line-height: 1.6; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .pd-hero-grid, .pd-pricing-grid, .pd-qa-grid { grid-template-columns: 1fr; gap: 36px; }
+  .pd-hero h1 { font-size: 46px; }
+  .pd-hero-media img { height: 340px; }
+  .pd-services, .pd-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .pd-hero { padding: 32px 0 56px; }
+  .pd-hero h1 { font-size: 36px; }
+  .pd-section { padding: 56px 0; }
+  .pd-section h2 { font-size: 30px; }
+  .pd-services, .pd-projects, .pd-faq, .pd-checklist { grid-template-columns: 1fr; }
+  .pd-price-table th, .pd-price-table td { padding: 12px 14px; font-size: 15px; }
+  .pd-clients-list span { font-size: 18px; }
+}

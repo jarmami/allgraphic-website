@@ -855,3 +855,7 @@ h1 {
   .fp-badge-2 { bottom: -18px; left: -8px; }
   .fp-grid-petrol .fp-video-square { margin-bottom: 24px; }
 }
+
+/* ===================== SALES MATERIALS (wide service card) ===================== */
+.service-card-wide { grid-column: 1 / -1; border-left: 4px solid var(--coral); }
+.service-card-wide .service-card-body > p { max-width: 760px; }
