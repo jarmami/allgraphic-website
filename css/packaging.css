@@ -150,3 +150,21 @@
   .pd-price-table th, .pd-price-table td { padding: 12px 14px; font-size: 15px; }
   .pd-clients-list span { font-size: 18px; }
 }
+
+/* ---------- Image holder for projects without photos yet ---------- */
+.pd-project-ph {
+  height: 220px;
+  background: var(--green-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+.pd-project-ph span {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--navy);
+  opacity: 0.55;
+}
